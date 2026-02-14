@@ -1,0 +1,22 @@
+{
+  "name": "qualdev",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisdemon8/symfony_base.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/chrisdemon8/symfony_base/issues"
+  },
+  "homepage": "https://github.com/chrisdemon8/symfony_base#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

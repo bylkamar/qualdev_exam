@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    
+    <script>
+        console.log("Script loaded")
+        
+        window.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll(".cl"); 
+            console.log(buttons);
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    fetch(`/api/add?book=${button.value}`)
+                        .then(response => response.json())
+                        .then(data => console.log(data))
+                        .catch(error => console.error('Error:', error));
+                });
+            });
+        });
+
+
+        function refreshDatabase() {
+
+            fetch('/api/livres')
+                .then(response => response.json())
+                .then(data => {
+                    const livres = data.livres;
+                    document.getElementById('livresUtilisateurs').textContent = livres.join(', ');
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        function searchBook() {
+            const searchInput = document.getElementById('searchInput').value;
+            fetch(`/api/search?q=${searchInput}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('searchResults').textContent = `Résultats: ${data.results.join(', ')}`;
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    </script>
+   <!-- Bouttons rapide pour ajouter un livre -->
+
+    
+    <button class="cl" value="Le Petit Prince">Add a book: Le Petit Prince</button>
+    <button class="cl" value="L'Étranger">Add a book: L'Étranger</button>
+    <button class="cl" value="Les Misérables">Add a book: Les Misérables</button>
+    <!-- A faire plus tard: Ajouter son propre livre -->
+    <br>
+
+    <button onclick="refreshDatabase()" id="refreshButton">Refresh database</button>
+   <!-- Afficher les livres utilisateurs -->
+   <h3>Livres utilisateurs:</h3> 
+   <p id="livresUtilisateurs"></p>
+ 
+   <!-- Rechercher un livre utilisateur -->
+   <h3>Rechercher un livre</h3>
+   <p>Entrez le nom du livre à rechercher:</p>
+   <input type="text" id="searchInput" placeholder="Nom du livre">
+   <button onclick="searchBook()">Rechercher</button>
+   <p id="searchResults"></p>
+</body>
+</html>
