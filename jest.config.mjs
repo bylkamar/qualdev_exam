@@ -31,8 +31,12 @@ const config = {
   //   "/node_modules/"
   // ],
 
+  transformIgnorePatterns: ['node_modules/(?!(sucrase)/)'],
+  transform: {
+    '^.+\\.(js|jsx|ts|tsx|mjs)$': 'babel-jest',
+  },
   // Indicates which provider should be used to instrument code for coverage
-  coverageProvider: "v8",
+  // coverageProvider: "babel",
 
   // A list of reporter names that Jest uses when writing coverage reports
   // coverageReporters: [
@@ -197,4 +201,4 @@ const config = {
   // watchman: true,
 };
 
-module.exports = config;
+export default config;
